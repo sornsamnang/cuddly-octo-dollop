@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('images', function (Blueprint $table) {
             $table->id();
-            $table->text("path_name")->nullable();
+            $table->text("url")->nullable();
             $table->foreignId("card_id")
                 ->constrained()
                 ->cascadeOnUpdate()

@@ -2,13 +2,13 @@
 
 <div class="card card-row bg-2 p-2 position-relative">
   <div 
-    class="swiper mySwiper z-0" 
+    class="swiper mySwiper z-0"
     style="max-width: 150px; min-width: 150px; height: 240px;"
   > 
     <div class="swiper-wrapper">
       @foreach($card->images as $image)
         <div class="swiper-slide bg-3 rounded-4">
-          <img src="{{ url($image->path_name) }}"
+          <img src="{{ url($image->url) }}"
             class="w-100 h-100 object-fit-contain" 
             alt=""
           >
@@ -24,11 +24,7 @@
     <p class="card-text">
       <small class="fg-2">
         <script>
-          document.write(
-            moment.utc("{{$card->created_at}}")
-              .fromNow()
-              .replace(/(^an)|(^a)/, "1")
-          );
+          document.write(moment.utc("{{ $card->created_at }}").fromNow().replace(/(^an)|(^a)/, "1"));
         </script>
       </small>
     </p>
@@ -41,7 +37,7 @@
     aria-expanded="false"
     data-bs-placement="bottom lg:left"
   >
-    <i class="bi bi-three-dots-vertical"></i>
+    <i class="bi bi-three-dots"></i>
   </button>
   <div class="menu bg-2">
     <a 

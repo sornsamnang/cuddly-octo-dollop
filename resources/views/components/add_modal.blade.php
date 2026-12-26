@@ -18,7 +18,7 @@
       <div class="form-field">
         <label for="title" class="form-label mb-2">Title</label>
         <input 
-          name="title" 
+          name="title"   
           type="text" 
           class="form-control" 
           id="title" 

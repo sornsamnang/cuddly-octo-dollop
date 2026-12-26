@@ -59,7 +59,7 @@
             >
               <i class="bi bi-x-lg"></i>
             </button>
-            <img src="{{ url($image->path_name) }}"
+            <img src="{{ url($image->url) }}"
               class="w-100 h-100 object-fit-contain bg-2 rounded-5" 
               style="height: 240px;"
               alt=""

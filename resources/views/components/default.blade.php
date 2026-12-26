@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- web title -->
-  <title>{{ config('app.name', 'Laravel') }}</title>
+  <title>{{ config("app.name", "Laravel") }}</title>
   <meta name="description" content="The small framework with powerful features">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" type="image/png" href="https://laravel.com/img/favicon/favicon.ico">
@@ -15,9 +15,9 @@
   <!-- moment.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.31.0/moment.min.js"></script>
   
-  <!-- Styles / Scripts -->
-  @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-      @vite(['resources/css/app.css', 'resources/js/app.js'])
+  <!-- Styles Scripts -->
+  @if(file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
   @endif
 </head>
 
@@ -26,7 +26,7 @@
   {{ $slot }}
 
   @if (session("success"))
-    <div class="toast theme-success show position-fixed bottom-0 m-3" 
+    <div class="toast theme-success show position-fixed bottom-0 m-3 z-toast" 
       role="alert" aria-live="assertive" aria-atomic="true">
       <div class="toast-header">
         <strong class="me-auto">Bootstrap</strong>
@@ -40,6 +40,25 @@
       </div>
       <div class="toast-body">
         {{ session("success") }}
+      </div>
+    </div>
+  @endif
+
+  @if (session("error"))
+    <div class="toast theme-danger show position-fixed bottom-0 m-3 z-toast" 
+      role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Bootstrap</strong>
+        <small>11 mins ago</small>
+        <button 
+          type="button" 
+          class="btn-close" 
+          data-bs-dismiss="toast" 
+          aria-label="Close">
+        </button>
+      </div>
+      <div class="toast-body">
+        {{ session("error") }}
       </div>
     </div>
   @endif
